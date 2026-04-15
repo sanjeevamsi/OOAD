@@ -46,6 +46,17 @@ public class Inventory {
         Mandolin mandolin = new Mandolin(serialNumber, price,mandolinspec);
         instruments.add(mandolin);
     }
+    //or else i can just create one addmethod
+    public void addInstrument(String serialNumber, double price, InstrumentSpec spec) {
+        //if the instrument spec has style then we need to add inside the
+        Instrument instrument = null;
+        if (spec instanceof GuitarSpec) {
+            instrument = new Guitar(serialNumber,price,(GuitarSpec)spec);
+        }else if(spec instanceof MandolinSpec) {
+            instrument = new Mandolin(serialNumber, price, (MandolinSpec)spec);
+        }
+        instruments.add(instrument);
+    }
 
     //lets get the instrument
     public Instrument getInstrument(String serialNumber) {
@@ -59,11 +70,14 @@ public class Inventory {
         return null;
     }
 
+    //InstrumentSpec spec => Encapsulation
+    //InstrumentSpec used by so many subclasses => Inheritance
     public List<Instrument> search(InstrumentSpec searchInstrument) {
         //lets a linked list or else list to add the matching guitar and return it.
         List<Instrument> matchingInstrument = new ArrayList<>();
         for (Instrument instrument : instruments) {
             //from list of guitar for every guitar we first fetch the guitarSpec of that
+            //THIS IS POLYMORPHISM
             if(instrument.getSpec().equals(searchInstrument)) {
                 matchingInstrument.add(instrument);
             }

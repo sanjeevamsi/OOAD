@@ -23,7 +23,7 @@ public class GuitarSpec extends InstrumentSpec {
     }
 
     public boolean matches(GuitarSpec searchGuitarSpec) {
-        if (builder != searchGuitarSpec.getBuilder()) {
+        if (getBuilder() != searchGuitarSpec.getBuilder()) {
             return false;
         }
         String model = searchGuitarSpec.getModel().toLowerCase();
@@ -31,19 +31,20 @@ public class GuitarSpec extends InstrumentSpec {
                 (!model.equals(model.toLowerCase()))){
             return false;
         }
-        if (searchGuitarSpec.getType() != type) {
+        if (searchGuitarSpec.getType() != getType()) {
             return false;
         }
-        if (searchGuitarSpec.getBackWood() != backWood) {
+        if (searchGuitarSpec.getBackWood() != getBackWood()) {
             return false;
         }
-        if (searchGuitarSpec.getTopWood() != topWood) {
+        if (searchGuitarSpec.getTopWood() != getTopWood()) {
             return false;
         }
 
         if(searchGuitarSpec.getNumString() != searchGuitarSpec.getNumString()) {
             return false;
         }
+        return true;
     }
 
 }
